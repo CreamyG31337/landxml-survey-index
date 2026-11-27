@@ -11,22 +11,22 @@
 [paths]
 # Folder fragments in order of preference. When the same file exists in several
 # places, the report shows the copy whose path matches the earliest entry here.
-# Default: [] (no preference). An example numbered project layout:
+# Default: [] (no preference). An example project layout:
 priority = [
-    "02-DESIGN",
-    "03-ASBUILTS",
-    "05-QC SURVEY DATA",
-    "07-DATALOGGER BACKUP",
-    "01-OUTPUT",
-    '06-WORKING DATA\TBC',      # single quotes: TOML literal string, so \ stays a backslash
-    "06-WORKING DATA",
+    "Design",
+    "Asbuilts",
+    "Field",
+    "Backup",
+    "Output",
+    'Projects\TBC',      # single quotes: TOML literal string, so \ stays a backslash
+    "Projects",
 ]
 
 # Only index CSV files whose path contains this fragment, e.g. the folder where
 # crews file their coded point exports. Give a list to include several folders,
-# e.g. ["05-QC SURVEY DATA", '06-WORKING DATA\TBC\_EXPORT'] (single quotes keep
+# e.g. ["Field", 'Projects\TBC\Exports'] (single quotes keep
 # backslashes literal). Default: "" (CSVs anywhere in the tree).
-csv_under = "05-QC SURVEY DATA"
+csv_under = "Field"
 
 # CSVs whose path contains this fragment are the project's control list. Any
 # point in another CSV that lies on one of those coordinates (within
@@ -34,7 +34,7 @@ csv_under = "05-QC SURVEY DATA"
 # named or coded it — the most reliable way to catch it. Default: "" (no list;
 # control is recognised by the code/name rules in [control] only).
 # Don't rely on file names: a file called "...CONTROL.csv" may be a controller dump.
-control_under = "01-Survey Control"
+control_under = "Control"
 
 [footprints]
 # Grid cell size in metres for surface and CSV footprints (where each file's
@@ -61,7 +61,7 @@ scan_reach = 40.0
 # report (index.html -> index.basemap\), redone only when the source changes.
 # Needs the Pillow package: `uv run survey_index.py` installs it automatically.
 # Default: "" (no background). Example:
-# basemap = '01-OUTPUT\10-Basemaps\**\*JPEG*.zip'
+# basemap = 'Output\Basemaps\**\*JPEG*.zip'
 basemap = ""
 
 # Coarsest ground resolution (metres per pixel) for the background tiles. The

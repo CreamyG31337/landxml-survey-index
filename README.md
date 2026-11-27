@@ -133,7 +133,7 @@ Command-line flags (`--csv-under`, `--control-under`, `--prefer-path`) override 
 Duplicate files are automatically collapsed:
 
 - **Hash dedup** — files with identical content (MD5 of first 64 KB) are merged into one row showing a ×N copies count.
-- **Path priority** — when choosing which copy to show, folders are preferred in the order given by `priority` in the [config file](#configuration) (the example config shows a numbered `02-DESIGN` → `03-ASBUILTS` → … layout). Add to it for one run with `--prefer-path FRAGMENT`.
+- **Path priority** — when choosing which copy to show, folders are preferred in the order given by `priority` in the [config file](#configuration) (the example config shows a `Design` → `Asbuilts` → … layout). Add to it for one run with `--prefer-path FRAGMENT`.
 - **Content dedup** (LandXML only) — surfaces/alignments with the same name and geometry counts across different files are merged. Different versions (differing point/face counts) are kept as separate rows labelled `v1/2`, `v2/2`, etc.
 
 ## Scheduled indexing

@@ -172,10 +172,10 @@ def test_geotiff_header(tmp_path):
 
 def test_load_config(tmp_path):
     good = tmp_path / "ok.toml"
-    good.write_text('[paths]\ncsv_under = ["05-QC", \'06-WORKING\\TBC\']\n[footprints]\ncell_size = 2.0\n',
+    good.write_text('[paths]\ncsv_under = ["Field", \'Projects\\TBC\']\n[footprints]\ncell_size = 2.0\n',
                     encoding="utf-8-sig")     # BOM, as Notepad writes it
     cfg = si.load_config(good)
-    assert cfg["paths"]["csv_under"] == ["05-QC", "06-WORKING\\TBC"] and cfg["footprints"]["cell_size"] == 2.0
+    assert cfg["paths"]["csv_under"] == ["Field", "Projects\\TBC"] and cfg["footprints"]["cell_size"] == 2.0
     assert cfg["control"] == si.DEFAULT_CONFIG["control"]
     bad = tmp_path / "bad.toml"
     bad.write_text("[paths]\ncsv_undr = 'x'\n")
@@ -193,9 +193,9 @@ def test_apply_config_changes_cell_size():
 
 
 def test_priority():
-    paths = [r"C:\old\copy\f.xml", r"S:\01-OUTPUT\f.xml", r"S:\03-ASBUILTS\f.xml"]
-    assert si.best_path(paths, ["03-asbuilts", "01-output"]) == paths[2]
-    assert si.priority_score(paths[0], ["03-asbuilts"]) == 1
+    paths = [r"C:\old\copy\f.xml", r"S:\Output\f.xml", r"S:\Asbuilts\f.xml"]
+    assert si.best_path(paths, ["asbuilts", "output"]) == paths[2]
+    assert si.priority_score(paths[0], ["asbuilts"]) == 1
 
 
 # ---------------------------------------------------------------- end to end
