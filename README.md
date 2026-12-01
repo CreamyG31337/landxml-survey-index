@@ -2,6 +2,10 @@
 
 Indexes geospatial survey files in a project folder and produces a self-contained, sortable, pageable HTML report. Point it at any directory tree containing survey data and it produces a single `index.html` you can open in any browser or share with your team.
 
+![Surfaces tab in the HTML survey index](docs/surfaces_example.png)
+
+![Interactive offline Map tab with footprints and orthophoto basemap](docs/map_example.png)
+
 ## Report tabs
 
 - **Surfaces**: LandXML surfaces with point/face counts, version tracking, and live filter
@@ -160,3 +164,7 @@ run. It needs no project data and no Everything service. Run with pytest:
 ```
 uv run --with pytest python -m pytest
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
