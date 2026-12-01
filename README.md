@@ -2,9 +2,41 @@
 
 Indexes geospatial survey files in a project folder and produces a self-contained, sortable, pageable HTML report. Point it at any directory tree containing survey data and it produces a single `index.html` you can open in any browser or share with your team.
 
-![Surfaces tab in the HTML survey index](docs/surfaces_example.png)
+![Interactive offline Map tab with scan wedge highlighted over aerial imagery](docs/map_example.png)
 
-![Interactive offline Map tab with footprints and orthophoto basemap](docs/map_example.png)
+*Interactive offline **Map** tab (synthetic demo over public-domain USGS NAIP aerial imagery): clicking any point on site lists every CSV, JXL scan, surface, and point cloud covering that spot; hovering a result highlights its footprint or scan wedge directly on the map.*
+
+## Screenshots by tab
+
+<details open>
+<summary><b>Surfaces</b> — versioned LandXML TINs with point/face counts and live filter</summary>
+
+![Surfaces tab](docs/surfaces_example.png)
+</details>
+
+<details>
+<summary><b>Alignments</b> — length and start/end station in chainage format</summary>
+
+![Alignments tab](docs/alignments_example.png)
+</details>
+
+<details>
+<summary><b>Scans</b> — Trimble JobXML (.jxl) scans with station, point count, and date</summary>
+
+![Scans tab](docs/scans_example.png)
+</details>
+
+<details>
+<summary><b>CSV Files</b> — point counts, feature-code counts, and content-based filtering</summary>
+
+![CSV Files tab](docs/csv_files_example.png)
+</details>
+
+<details>
+<summary><b>TBC Projects</b> — Trimble Business Center .vce files with size, copies, and date</summary>
+
+![TBC Projects tab](docs/tbc_projects_example.png)
+</details>
 
 ## Report tabs
 
